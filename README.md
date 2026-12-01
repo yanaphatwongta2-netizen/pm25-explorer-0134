@@ -37,6 +37,17 @@ uv run jupyter lab
 - `environment.yml` และ `pyproject.toml` — รายการ dependencies ของโครงการ
 - `uv.lock` — เวอร์ชัน dependencies ที่ uv ล็อกไว้
 
+## แหล่งข้อมูล
+
+- **แหล่งข้อมูลหลัก:** ระบบรายงานสถานการณ์คุณภาพอากาศ **Air4Thai** โดยกรมควบคุมมลพิษ (Pollution Control Department: PCD)
+  - เว็บไซต์: https://air4thai.pcd.go.th/
+  - API endpoint ข้อมูลรายชั่วโมงล่าสุด: `http://air4thai.pcd.go.th/services/getNewAQI_JSON.php` (redirect ไป `https://air4thai.pcd.go.th/services/getNewAQI_JSON.php`)
+- **ผลตรวจ `robots.txt`:** ตรวจสอบเมื่อ 1 ธันวาคม 2569 ผ่าน `http://air4thai.pcd.go.th/robots.txt` (redirect ไป `https://air4thai.pcd.go.th/robots.txt`) พบว่าเซิร์ฟเวอร์ตอบ **HTTP 404 Not Found** (ไม่มีไฟล์ `robots.txt`) และ `urllib.robotparser.RobotFileParser.can_fetch()` คืนค่า **`True`** สำหรับ `User-Agent` ของโครงการ (`pm25-explorer/0.1`)
+- **เงื่อนไขการใช้งานและการอ้างอิงแหล่งที่มา:**
+  - ใช้ข้อมูลเพื่อการศึกษาและการวิเคราะห์ในรายวิชา Data Science Toolbox โดยไม่นำไปใช้ในเชิงพาณิชย์
+  - อ้างอิงแหล่งที่มาทุกครั้งเป็น **กรมควบคุมมลพิษ (Air4Thai, Pollution Control Department)**
+  - ดึงข้อมูลอย่างสุภาพโดยส่ง `User-Agent` ที่ระบุตัวตนชัดเจน ไม่ส่งคำขอถี่เกินความจำเป็น (เว้นระยะอย่างน้อย 1 ชั่วโมงต่อครั้งตามรอบการอัปเดตของสถานี) และเคารพ error ถาวร (ไม่ retry 4xx ยกเว้น 429)
+
 ## ผู้จัดทำ
 
 - ชื่อ–สกุล: ญาณพัทธ์ วงศ์ตา
